@@ -6,7 +6,7 @@
 <style>
   body {
     margin: 0;
-    background-color: rgba(0,0,0,0);
+    background-color: rgba(0,0,0,0); /* transparente */
     color: #ffffff;
     font-family: Arial, sans-serif;
     font-size: 60px;
@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-  <div id="totalViewers">...</div>
+  <div id="totalViewers">0</div>
 
   <script>
     const tikTokURL = "https://tikfinity.zerody.one/widget/viewercount?cid=1772907";
@@ -41,10 +41,15 @@
         fetchViewerCount(youtubeURL)
       ]);
 
-      const total = tiktok + youtube;
+      let total = tiktok + youtube;
+
+      // Ignora números negativos ou absurdos
+      if(total < 0 || total > 1000) return;
+
       document.getElementById("totalViewers").textContent = total;
     }
 
+    // Atualiza de imediato e depois a cada 5s
     updateViewers();
     setInterval(updateViewers, 5000);
   </script>
